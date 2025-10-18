@@ -1,8 +1,8 @@
-import mongoose, { Schema, Document } from "mongoose";
+import mongoose, { Schema, Document, Types } from "mongoose";
 
 export interface ExpenseDoc extends Document {
-  userId: string;
-  categoryId: string;
+  userId: Types.ObjectId;
+  categoryId: Types.ObjectId;
   amount: number;
   date: Date;
   note?: string;

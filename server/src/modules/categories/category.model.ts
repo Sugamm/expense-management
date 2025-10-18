@@ -1,8 +1,8 @@
-import mongoose, { Schema, Document } from "mongoose";
+import mongoose, { Schema, Document, Types } from "mongoose";
 
 export interface CategoryDoc extends Document {
   name: string;
-  userId: string; // owner
+  userId: Types.ObjectId; // owner
 }
 
 const categorySchema = new Schema<CategoryDoc>(

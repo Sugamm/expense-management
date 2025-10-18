@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
 import { Expense } from "../expenses/expense.model.js";
-import { Types } from "mongoose";
+import { Types, PipelineStage } from "mongoose";
 import { asyncHandler } from "../../utils/asyncHandler.js";
 
 export const monthlySummaryController = asyncHandler(async (req: Request, res: Response) => {
@@ -14,7 +14,7 @@ export const monthlySummaryController = asyncHandler(async (req: Request, res: R
 
   const userObjectId = new Types.ObjectId(userId);
 
-  const pipeline = [
+  const pipeline: PipelineStage[] = [
     { $match: { userId: userObjectId, date: { $gte: start, $lt: end } } },
     { $lookup: { from: "categories", localField: "categoryId", foreignField: "_id", as: "category" } },
     { $unwind: "$category" },
