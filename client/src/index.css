@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+@layer base {
+  h1 { @apply text-2xl font-semibold; }
+  h2 { @apply text-xl font-semibold; }
+  h3 { @apply text-lg font-semibold; }
+  a  { @apply underline-offset-4 hover:underline; }
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  @apply bg-white text-black antialiased;
+}
+
+.container {
+  @apply max-w-5xl mx-auto px-4;
+}
+
+.card {
+  @apply bg-white border border-neutral-200 rounded-xl p-5 shadow-sm;
+}
+
+.btn {
+  @apply inline-flex items-center gap-2 rounded-md border border-neutral-300 px-3 py-2 text-sm font-medium hover:bg-neutral-100 active:bg-neutral-200 focus:outline-none focus:ring-2 focus:ring-black/10 disabled:opacity-50 disabled:cursor-not-allowed transition;
+}
+
+.btn-primary {
+  @apply bg-black text-white hover:bg-neutral-800 active:bg-neutral-900 border-transparent focus:ring-black/30;
+}
+
+.input {
+  @apply bg-white border border-neutral-300 rounded-md px-3 py-2 placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-black/10 focus:border-neutral-400 disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.label {
+  @apply text-sm text-neutral-700;
+}
+
+.field {
+  @apply flex flex-col gap-1;
+}
+
+.table {
+  @apply min-w-full text-sm;
+}
+.table th, .table td { @apply px-3 py-2; }
+.table thead { @apply bg-neutral-50; }
+.table tr + tr { @apply border-t border-neutral-200; }
